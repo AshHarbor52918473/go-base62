@@ -3,13 +3,16 @@
 ```
 base62.go
 ```
-When generating short IDs for OTP payloads or tracking tokens, predictable lengths matter. Run the Go Base62 test next to the implementation to see how it handles boundary conditions.
+Run the Go Base62 test next to the implementation for concrete examples.
 
-Encode integers to short Base62 ids and back. We keep this strictly dependency-free. Adding third-party packages to a core routing module just invites supply chain risk.
+Encode integers to short Base62 ids and back — dependency-free.
 
-The Go Base62 logic relies entirely on the standard library. There are no external services to provision or manage.
+Go Base62 uses only the go standard library; there is no service or dependency to install.
 
 ## FAQ
 
 **Do I need anything besides `INFRAI_API_KEY`?**  
-No, just `go run .` and the key. `base62.go` handles the network layer by wrapping the call in a standard HTTPS request. You avoid SDK version drift entirely. For a base62 example, that covers the full dependency tree.
+No — `go run .` and the key. `base62.go` wraps the call in an ordinary HTTPS request, so there is no SDK to install or keep in sync. For a base62 example that is the entire dependency story.
+
+**How much of this is reusable?**  
+`base62.go` is the only part worth copying; everything else exists to make the example runnable on its own.
